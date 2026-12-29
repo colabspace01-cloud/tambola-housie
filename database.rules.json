@@ -1,0 +1,93 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "profile": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['displayName', 'updatedAt'])",
+          "displayName": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 32"
+          },
+          "avatarColor": {
+            ".validate": "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)"
+          },
+          "isGuest": {
+            ".validate": "newData.isBoolean()"
+          },
+          "email": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber()"
+          }
+        },
+        "stats": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": false
+        },
+        "history": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".indexOn": ["playedAt"],
+          "$gameId": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('mode').val() !== 'online' && newData.child('mode').val() !== 'friends'",
+            ".validate": "newData.hasChildren(['id', 'mode', 'playedAt', 'result'])"
+          }
+        }
+      }
+    },
+
+    "publicRooms": {
+      ".read": "auth != null",
+      ".indexOn": ["status", "createdAt"],
+      "$roomId": {
+        ".write": false
+      }
+    },
+
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null && root.child('rooms/' + $roomId + '/players/' + auth.uid).exists()",
+        ".write": false,
+
+        "players": {
+          "$uid": {
+            "online": {
+              ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $roomId + '/players/' + auth.uid).exists()",
+              ".validate": "newData.isBoolean()"
+            },
+            "lastSeen": {
+              ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $roomId + '/players/' + auth.uid).exists()",
+              ".validate": "newData.isNumber()"
+            },
+            "ready": {
+              ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $roomId + '/players/' + auth.uid).exists() && root.child('rooms/' + $roomId + '/meta/status').val() === 'waiting'",
+              ".validate": "newData.isBoolean()"
+            }
+          }
+        },
+
+        "claimAttempts": {
+          ".read": "auth != null && root.child('rooms/' + $roomId + '/players/' + auth.uid).exists()",
+          ".write": false
+        }
+      }
+    },
+
+    "roomSecrets": {
+      ".read": false,
+      ".write": false
+    },
+
+    "rateLimits": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

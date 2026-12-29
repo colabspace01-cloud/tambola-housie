@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+    color: #fffdf7;
+    background-color: #fbf3e2;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(155, 28, 44, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 88% 12%, rgba(217, 119, 6, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 50% 100%, rgba(125, 18, 36, 0.12) 0%, #f5e6c8 100%);
+    background-attachment: fixed;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Subtle traditional Indian diamond/lotus lattice overlay */
+.tambola-lattice {
+  background-image:
+    radial-gradient(rgba(251, 191, 36, 0.12) 1px, transparent 1px),
+    radial-gradient(rgba(251, 191, 36, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Traditional perforated cream paper ticket card with red & gold trim */
+.ticket-card {
+  background: linear-gradient(180deg, #fffdf8 0%, #fef4de 100%);
+  border: 2.5px solid #9b1c2c;
+  box-shadow:
+    inset 0 0 0 3px #fffdf8,
+    inset 0 0 0 4.5px rgba(201, 138, 11, 0.55),
+    0 12px 28px rgba(100, 16, 31, 0.22);
+}
+
+/* Royal red & gold panel card set cleanly on the cream canvas */
+.gold-frame {
+  background: linear-gradient(145deg, #7d1224 0%, #570c19 100%);
+  color: #fffdf7;
+  border: 1.5px solid rgba(217, 154, 24, 0.65);
+  box-shadow:
+    0 10px 26px rgba(92, 14, 27, 0.22),
+    inset 0 1px 0 rgba(253, 230, 138, 0.28);
+}
+
+.gold-button {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 55%, #d97706 100%);
+  color: #2d060e;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.gold-button:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.gold-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.maroon-button {
+  background: linear-gradient(180deg, #a32138 0%, #741122 100%);
+  color: #fffdf7;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 4px 12px rgba(71, 10, 22, 0.28);
+}
+
+.maroon-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(125, 18, 36, 0.08);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(155, 28, 44, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(155, 28, 44, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Tambola Housie",
+  "short_name": "Tambola",
+  "description": "Traditional Indian Multiplayer Tambola (Housie) with Telugu & English voice announcements.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2d060e",
+  "theme_color": "#470a16",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

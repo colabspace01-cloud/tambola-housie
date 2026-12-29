@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+functions/node_modules/
+
+# Build output
+dist/
+functions/lib/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+*.jks
+*.keystore
+*.p12
+service-account*.json
+
+# Firebase
+.firebase/
+.firebaserc
+firebase-debug.log
+database-debug.log
+
+# Android build artifacts
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# TypeScript build cache
+*.tsbuildinfo
